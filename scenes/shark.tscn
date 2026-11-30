@@ -1,21 +1,24 @@
 [gd_scene format=3 uid="uid://dc11wlql70sxa"]
 
 [ext_resource type="Script" uid="uid://dq2b2g4o1ilyy" path="res://scripts/shark.gd" id="1_shark"]
-[ext_resource type="Texture2D" uid="uid://iqtsrbv6rgv6" path="res://assets/shark_handdrawn/shark.png" id="2_shark"]
+[ext_resource type="SpriteFrames" uid="uid://bw4r7ed3w13er" path="res://assets/shark_handdrawn/animations/shark_frames.tres" id="2_shark"]
 [ext_resource type="Texture2D" uid="uid://cgv3u2igrb0u4" path="res://assets/shark_handdrawn/alert_marks.png" id="3_alert"]
-[ext_resource type="Shader" path="res://scripts/shark_outline.gdshader" id="4_outline"]
+[ext_resource type="Shader" uid="uid://b1ctfwd3b47oi" path="res://scripts/shark_swim.gdshader" id="4_swim"]
+[ext_resource type="AudioStream" uid="uid://cvvlhqi7pin7o" path="res://assets/shark_handdrawn/shark_swim.wav" id="5_swim_sound"]
+[ext_resource type="AudioStream" uid="uid://dxmpnipe7nb1c" path="res://assets/shark_handdrawn/shark_chase.wav" id="6_chase_sound"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_body"]
-shader = ExtResource("4_outline")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_swim"]
 resource_local_to_scene = true
-shader = ExtResource("4_outline")
-shader_parameter/outline_only = true
+shader = ExtResource("4_swim")
+shader_parameter/frame_uv = Vector4(0, 0, 0.16666667, 0.25)
+shader_parameter/swim_phase = 0.0
+shader_parameter/tail_swing_pixels = 20.0
+shader_parameter/body_sway_pixels = 6.0
+shader_parameter/motion_strength = 1.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_shark"]
 radius = 20.0
-height = 160.0
+height = 201.36
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_alert_0"]
 atlas = ExtResource("3_alert")
@@ -55,23 +58,26 @@ animations = [{
 
 [node name="Shark" type="Area2D" unique_id=1364045201]
 scale = Vector2(1.7, 1.7)
-collision_layer = 0
+collision_layer = 8
 monitoring = false
-monitorable = false
 script = ExtResource("1_shark")
+swim_sound = ExtResource("5_swim_sound")
+chase_sound = ExtResource("6_chase_sound")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=912434858]
-material = SubResource("ShaderMaterial_body")
-scale = Vector2(0.22, 0.22)
-texture = ExtResource("2_shark")
+[node name="SwimAudio" type="AudioStreamPlayer2D" parent="." unique_id=2128123048]
+volume_db = -15.0
+max_distance = 1050.0
 
-[node name="Outline" type="Sprite2D" parent="."]
-z_index = -1
-material = SubResource("ShaderMaterial_outline")
-scale = Vector2(0.22, 0.22)
-texture = ExtResource("2_shark")
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=912434858]
+material = SubResource("ShaderMaterial_swim")
+position = Vector2(20.68, 0)
+scale = Vector2(0.55, 0.55)
+sprite_frames = ExtResource("2_shark")
+animation = &"swim"
+autoplay = "swim"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1608644607]
+position = Vector2(20.68, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_shark")
 
@@ -82,4 +88,3 @@ position = Vector2(-81, -37.000004)
 scale = Vector2(0.11499999, 0.12625)
 sprite_frames = SubResource("SpriteFrames_alert")
 animation = &"alert"
-

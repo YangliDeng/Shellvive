@@ -1,25 +1,57 @@
 [gd_scene format=3 uid="uid://btllf6m0eloup"]
 
 [ext_resource type="Script" uid="uid://begcuwq2h16a2" path="res://scripts/box.gd" id="1_ks2v0"]
-[ext_resource type="SpriteFrames" uid="uid://bkxdlrjfg2hjv" path="res://assets/box_handdrawn/box_marking_animation.tres" id="2_c2ln5"]
+[ext_resource type="Texture2D" uid="uid://dfrtabxdg8p3r" path="res://assets/box_handdrawn/box.png" id="2_art"]
+[ext_resource type="Texture2D" uid="uid://umw2v33lbesh" path="res://assets/box_handdrawn/box_body_mask.svg" id="4_mask"]
+[ext_resource type="Script" path="res://scripts/seaweed_patch.gd" id="5_seaweed"]
+[ext_resource type="Script" path="res://scripts/treasure_rays.gd" id="6_rays"]
+[ext_resource type="Texture2D" uid="uid://b25rnjc65o7ev" path="res://assets/box_handdrawn/treasure_marker_ring.png" id="7_ring"]
+
+[sub_resource type="Shader" id="Shader_chest_mask"]
+code = "shader_type canvas_item;
+
+uniform sampler2D body_mask : filter_linear, repeat_disable;
+uniform vec3 ink_tint = vec3(1.0);
+
+void fragment() {
+	float yellow_ink = smoothstep(0.05, 0.26, min(COLOR.r, COLOR.g) - COLOR.b)
+		* smoothstep(-0.04, 0.10, COLOR.r - COLOR.g);
+	COLOR.rgb = mix(COLOR.rgb, COLOR.rgb * ink_tint, yellow_ink);
+	COLOR.a *= texture(body_mask, UV).a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chest_mask"]
+resource_local_to_scene = true
+shader = SubResource("Shader_chest_mask")
+shader_parameter/body_mask = ExtResource("4_mask")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_telwu"]
-size = Vector2(100.69401, 69.11672)
+size = Vector2(74.80126, 51.34385)
 
 [node name="Box" type="Area2D" unique_id=698524450]
 z_index = -5
 script = ExtResource("1_ks2v0")
 angle_degrees = 228.5
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1298674388]
-position = Vector2(-15.6358, 107.29686)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1298674388]
+material = SubResource("ShaderMaterial_chest_mask")
+position = Vector2(-11.61517, 79.70624)
 rotation = 3.9880774
-scale = Vector2(0.22082019, 0.22082019)
-sprite_frames = ExtResource("2_c2ln5")
-animation = &"marking_loop"
-autoplay = "marking_loop"
+scale = Vector2(0.16403785, 0.16403785)
+texture = ExtResource("2_art")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=694805985]
-position = Vector2(-22.224684, 27.033676)
+position = Vector2(-16.50977, 20.08216)
 rotation = 3.9880774
 shape = SubResource("RectangleShape2D_telwu")
+
+[node name="SeaweedCover" type="Node2D" parent="."]
+script = ExtResource("5_seaweed")
+
+[node name="TreasureRays" type="Sprite2D" parent="."]
+texture_filter = 4
+z_index = -2
+texture = ExtResource("7_ring")
+script = ExtResource("6_rays")

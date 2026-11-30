@@ -1,0 +1,142 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dxgcymoky6u0x"]
+
+[ext_resource type="Texture2D" uid="uid://6205itvw7b12" path="res://assets/Prototype2/turtle/turtle_choking_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="eat_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 540, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="eat_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(720, 540, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="eat_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1440, 540, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(720, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1440, 0, 720, 540)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}],
+"loop": true,
+"name": &"eat",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_1")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 20.0
+}]

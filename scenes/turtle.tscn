@@ -1,29 +1,14 @@
 [gd_scene format=3 uid="uid://f8uxrueqr12y"]
 
 [ext_resource type="Script" uid="uid://bbraimaclsdtd" path="res://scripts/turtle.gd" id="1_1l2iw"]
-[ext_resource type="Texture2D" path="res://assets/Prototype2/turtle/moving_outline_frames.png" id="1_diba4"]
+[ext_resource type="SpriteFrames" path="res://assets/Prototype2/turtle/turtle_swim_with_inbetween.tres" id="2_swim"]
+[ext_resource type="Shader" path="res://scripts/turtle_outline.gdshader" id="3_outline"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/seabed_shadow.tres" id="4_shadow"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1l2iw"]
-atlas = ExtResource("1_diba4")
-region = Rect2(0, 0, 720, 540)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hbk6c"]
-atlas = ExtResource("1_diba4")
-region = Rect2(0, 540, 720, 540)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ry61x"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1l2iw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hbk6c")
-}],
-"loop": true,
-"name": &"swim",
-"speed": 2.5
-}]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+resource_local_to_scene = true
+shader = ExtResource("3_outline")
+shader_parameter/outline_growth_pixels = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
 radius = 25.2
@@ -33,13 +18,28 @@ height = 108.0
 motion_mode = 1
 script = ExtResource("1_1l2iw")
 
+[node name="GroundShadow" type="Sprite2D" parent="."]
+z_as_relative = false
+z_index = -1
+texture = ExtResource("4_shadow")
+modulate = Color(0.2, 0.16, 0.11, 0.4)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=9705463]
+material = SubResource("ShaderMaterial_outline")
 scale = Vector2(0.25, 0.25)
-sprite_frames = SubResource("SpriteFrames_ry61x")
+sprite_frames = ExtResource("2_swim")
 animation = &"swim"
 autoplay = "swim"
-frame_progress = 0.069727354
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98750773]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="MouthSensor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouthSensor"]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_body")

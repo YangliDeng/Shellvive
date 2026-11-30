@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="FontFile" path="res://assets/Prototype2/hud/marker_glyphs.fnt" id="2_font"]
+[ext_resource type="Material" path="res://assets/Prototype2/hud/marker_lettering_light.tres" id="3_ink"]
+[ext_resource type="Theme" path="res://assets/Prototype2/hud/menu_shell_theme.tres" id="4_theme"]
+[ext_resource type="Script" path="res://scripts/menu_shell_button.gd" id="5_button"]
+
+[node name="PauseMenu" type="ColorRect"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.085, 0.14, 0.44)
+script = ExtResource("1_pause")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Heading" type="Label" parent="Center/Content"]
+layout_mode = 2
+mouse_filter = 2
+material = ExtResource("3_ink")
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 80
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+theme_override_constants/separation = 26
+
+[node name="Resume" type="Button" parent="Center/Content/Actions"]
+custom_minimum_size = Vector2(330, 169)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_neighbor_right = NodePath("../MainMenu")
+theme_override_font_sizes/font_size = 40
+text = "Resume"
+script = ExtResource("5_button")
+
+[node name="MainMenu" type="Button" parent="Center/Content/Actions"]
+custom_minimum_size = Vector2(330, 169)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+focus_neighbor_left = NodePath("../Resume")
+theme_override_font_sizes/font_size = 36
+text = "Main Menu"
+script = ExtResource("5_button")
+leaf_color = Color(0.20, 0.53, 0.35, 1)

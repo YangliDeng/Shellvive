@@ -1,0 +1,209 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bvn06ovur47x8"]
+
+[ext_resource type="Texture2D" uid="uid://cndde30d0qrdr" path="res://assets/Prototype2/turtle/turtle_eat_sheet.png" id="eating"]
+[ext_resource type="Texture2D" uid="uid://c5ryyd8eg46e" path="res://assets/Prototype2/turtle/turtle_swim_inbetween_sheet.png" id="middle"]
+[ext_resource type="Texture2D" uid="uid://d1ito8x47sy5o" path="res://assets/Prototype2/turtle/turtle_marker_swim_sheet.png" id="original"]
+
+[sub_resource type="AtlasTexture" id="eat_0"]
+atlas = ExtResource("eating")
+region = Rect2(0, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="eat_1"]
+atlas = ExtResource("eating")
+region = Rect2(720, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="eat_2"]
+atlas = ExtResource("eating")
+region = Rect2(1440, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_00"]
+atlas = ExtResource("original")
+region = Rect2(0, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_01"]
+atlas = ExtResource("original")
+region = Rect2(720, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_02"]
+atlas = ExtResource("original")
+region = Rect2(1440, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_03"]
+atlas = ExtResource("original")
+region = Rect2(2160, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_04"]
+atlas = ExtResource("original")
+region = Rect2(0, 540, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_05"]
+atlas = ExtResource("middle")
+region = Rect2(0, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_06"]
+atlas = ExtResource("middle")
+region = Rect2(720, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_07"]
+atlas = ExtResource("middle")
+region = Rect2(1440, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_08"]
+atlas = ExtResource("original")
+region = Rect2(0, 1080, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_09"]
+atlas = ExtResource("original")
+region = Rect2(720, 1080, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_10"]
+atlas = ExtResource("original")
+region = Rect2(1440, 1080, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_11"]
+atlas = ExtResource("original")
+region = Rect2(2160, 1080, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_12"]
+atlas = ExtResource("original")
+region = Rect2(0, 1620, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_13"]
+atlas = ExtResource("middle")
+region = Rect2(0, 540, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_14"]
+atlas = ExtResource("middle")
+region = Rect2(720, 540, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_15"]
+atlas = ExtResource("middle")
+region = Rect2(1440, 540, 720, 540)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("eat_1")
+}],
+"loop": true,
+"name": &"eat",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swim_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_01")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_02")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_03")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_05")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_07")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_08")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_09")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_15")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 20.0
+}]

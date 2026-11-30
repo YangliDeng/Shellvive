@@ -26,7 +26,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fq10y"]
 size = Vector2(46.2, 74.8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mouth_range"]
+size = Vector2(158.2, 110.8)
+
 [node name="jelly" type="Area2D" unique_id=210640916]
+collision_layer = 2
 script = ExtResource("1_w2xux")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=588441622]
@@ -36,3 +40,11 @@ autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1976561325]
 shape = SubResource("RectangleShape2D_fq10y")
+
+[node name="MouthRange" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouthRange"]
+shape = SubResource("RectangleShape2D_mouth_range")

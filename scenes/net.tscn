@@ -1,13 +1,38 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/net.gd" id="1_net"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/fishing_net.png" id="2_art"]
+[ext_resource type="Shader" path="res://scripts/net_outline.gdshader" id="3_outline"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = ExtResource("3_outline")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_warning"]
+shader = ExtResource("3_outline")
+shader_parameter/draw_warning_strokes = true
 
 [node name="Net" type="Area2D"]
+z_index = 2
 collision_layer = 0
-collision_mask = 1
+collision_mask = 11
+monitoring = false
 monitorable = false
 script = ExtResource("1_net")
 
-[node name="CollisionShape2D0" type="CollisionShape2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_outline")
+texture = ExtResource("2_art")
+centered = false
 
-[node name="CollisionShape2D1" type="CollisionShape2D" parent="."]
+[node name="RopeAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="WarningHatch" type="MultiMeshInstance2D" parent="Sprite2D"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_warning")
+
+[node name="TornScraps" type="Node2D" parent="Sprite2D"]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(178, 365, 279, 260, 464, 297, 658, 308, 868, 289, 1040, 246, 1198, 350, 1184, 612, 1115, 807, 1032, 942, 912, 1039, 789, 1089, 656, 1103, 513, 1084, 390, 1029, 292, 934, 226, 810, 189, 664, 172, 499)

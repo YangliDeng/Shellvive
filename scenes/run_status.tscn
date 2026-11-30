@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/run_status.gd" id="1_status"]
+[ext_resource type="Shader" path="res://scripts/health_brush.gdshader" id="2_health"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/hud/health_turtle.png" id="3_turtle"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/hud/health_brush.png" id="4_paint"]
+[ext_resource type="FontFile" path="res://assets/Prototype2/hud/marker_glyphs.fnt" id="5_marker_font"]
+[ext_resource type="Material" path="res://assets/Prototype2/hud/marker_lettering.tres" id="6_marker_ink"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_turtle"]
+resource_local_to_scene = true
+shader = ExtResource("2_health")
+shader_parameter/paint = ExtResource("3_turtle")
+shader_parameter/swatch = Vector4(0.042317708, 0.029296875, 0.8984375, 0.970703125)
+shader_parameter/painted_span = Vector2(0, 1)
+shader_parameter/panel_size = Vector2(270, 196)
+shader_parameter/filled = 1.0
+shader_parameter/turtle_icon = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_health"]
+resource_local_to_scene = true
+shader = ExtResource("2_health")
+shader_parameter/paint = ExtResource("4_paint")
+shader_parameter/swatch = Vector4(0.019337017, 0.283149171, 0.841160221, 0.436464088)
+shader_parameter/painted_span = Vector2(0.012, 0.989)
+shader_parameter/panel_size = Vector2(255, 54)
+shader_parameter/filled = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bonus"]
+resource_local_to_scene = true
+shader = ExtResource("2_health")
+shader_parameter/paint = ExtResource("4_paint")
+shader_parameter/swatch = Vector4(0.86694291, 0.283149171, 0.106813996, 0.436464088)
+shader_parameter/painted_span = Vector2(0.074, 0.92)
+shader_parameter/panel_size = Vector2(45, 54)
+
+[node name="RunStatus" type="Control"]
+offset_right = 576.0
+offset_bottom = 205.0
+mouse_filter = 2
+script = ExtResource("1_status")
+
+[node name="ScoreTurtle" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_turtle")
+offset_left = 14.0
+offset_top = 9.0
+offset_right = 284.0
+offset_bottom = 205.0
+pivot_offset = Vector2(135, 98)
+mouse_filter = 2
+
+[node name="ScoreDigits" type="Label" parent="ScoreTurtle"]
+material = ExtResource("6_marker_ink")
+offset_left = 90.0
+offset_top = 61.0
+offset_right = 186.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5_marker_font")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HealthBar" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_health")
+offset_left = 269.0
+offset_top = 61.0
+offset_right = 524.0
+offset_bottom = 115.0
+mouse_filter = 2
+
+[node name="BonusBar" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_bonus")
+offset_left = 531.0
+offset_top = 61.0
+offset_right = 576.0
+offset_bottom = 115.0
+mouse_filter = 2

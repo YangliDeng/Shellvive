@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bsel63trf84vy"
+path="res://.godot/imported/marker_glyphs.fnt-590939b082d9bf90310fee0d7faa96a0.fontdata"
+
+[deps]
+
+source_file="res://assets/Prototype2/hud/marker_glyphs.fnt"
+dest_files=["res://.godot/imported/marker_glyphs.fnt-590939b082d9bf90310fee0d7faa96a0.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

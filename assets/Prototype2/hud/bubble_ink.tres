@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwqcud0n0coe"]
+
+[sub_resource type="Shader" id="Shader_bubble_coverage"]
+code = "shader_type canvas_item;
+
+uniform vec4 bubble_region = vec4(0.0);
+uniform float periwinkle = 0.0;
+
+void fragment() {
+	COLOR.a = min(COLOR.a / 0.98, 1.0);
+	float blue_ink = smoothstep(0.06, 0.22, COLOR.b - COLOR.r);
+	COLOR.rgb += vec3(0.19, -0.04, 0.0) * blue_ink * periwinkle;
+	if (bubble_region.z > 0.0) {
+		vec2 local = (UV / TEXTURE_PIXEL_SIZE - bubble_region.xy) / bubble_region.zw;
+		COLOR.a *= 1.0 - smoothstep(0.515, 0.55, length(local - vec2(0.5)));
+	}
+}
+"
+
+[resource]
+shader = SubResource("Shader_bubble_coverage")
+shader_parameter/bubble_region = Vector4(0, 0, 0, 0)
+shader_parameter/periwinkle = 0.0

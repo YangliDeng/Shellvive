@@ -1,0 +1,111 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bw4r7ed3w13er"]
+
+[ext_resource type="Texture2D" uid="uid://340frott3qcu" path="res://assets/shark_handdrawn/animations/shark_open_charge_sheet.png" id="charge"]
+[ext_resource type="Texture2D" uid="uid://25ejc3ie7y6u" path="res://assets/shark_handdrawn/animations/shark_spotted_sheet.png" id="spotted"]
+[ext_resource type="Texture2D" uid="uid://dv0vr5e2fw58o" path="res://assets/shark_handdrawn/animations/shark_closed_swim_sheet.png" id="swim"]
+
+[sub_resource type="AtlasTexture" id="charge_00"]
+atlas = ExtResource("charge")
+region = Rect2(0, 0, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="charge_04"]
+atlas = ExtResource("charge")
+region = Rect2(0, 204, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="charge_08"]
+atlas = ExtResource("charge")
+region = Rect2(0, 408, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="charge_12"]
+atlas = ExtResource("charge")
+region = Rect2(0, 612, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="spotted_00"]
+atlas = ExtResource("spotted")
+region = Rect2(0, 0, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="spotted_06"]
+atlas = ExtResource("spotted")
+region = Rect2(520, 204, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="spotted_14"]
+atlas = ExtResource("spotted")
+region = Rect2(2080, 408, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_00"]
+atlas = ExtResource("swim")
+region = Rect2(0, 0, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_06"]
+atlas = ExtResource("swim")
+region = Rect2(0, 204, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_12"]
+atlas = ExtResource("swim")
+region = Rect2(0, 408, 520, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="swim_18"]
+atlas = ExtResource("swim")
+region = Rect2(0, 612, 520, 204)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("charge_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_04")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_08")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_12")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spotted_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("spotted_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("spotted_14")
+}],
+"loop": true,
+"name": &"spotted",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swim_00")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_06")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("swim_18")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.333333
+}]

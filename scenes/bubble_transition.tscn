@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bubble_transition.gd" id="1_wipe"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/hud/bubble_transition.png" id="2_bubbles"]
+[ext_resource type="Material" path="res://assets/Prototype2/hud/bubble_ink.tres" id="3_ink"]
+[ext_resource type="AudioStream" path="res://assets/Prototype2/sfx/bubble-sweep.wav" id="4_sweep"]
+
+[node name="BubbleTransition" type="CanvasLayer"]
+process_mode = 3
+physics_interpolation_mode = 2
+layer = 100
+script = ExtResource("1_wipe")
+bubble_art = ExtResource("2_bubbles")
+bubble_ink = ExtResource("3_ink")
+
+[node name="SweepAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_sweep")
+volume_db = -13.0

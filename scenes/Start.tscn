@@ -1,0 +1,179 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/start_screen.gd" id="1_start"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/ocean_marker.png" id="2_ocean"]
+[ext_resource type="FontFile" path="res://assets/Prototype2/hud/marker_glyphs.fnt" id="3_font"]
+[ext_resource type="Shader" path="res://scripts/marker_lettering.gdshader" id="4_ink"]
+[ext_resource type="Shader" path="res://scripts/start_water.gdshader" id="5_water"]
+[ext_resource type="Texture2D" path="res://assets/shark_handdrawn/shark_closed.png" id="6_shark"]
+[ext_resource type="Shader" path="res://scripts/shark_outline.gdshader" id="7_shark_ink"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/turtle/body_frames.png" id="8_turtle"]
+[ext_resource type="Script" path="res://scripts/menu_shell_button.gd" id="9_shell"]
+[ext_resource type="Material" path="res://assets/Prototype2/hud/marker_lettering_light.tres" id="10_ink_light"]
+[ext_resource type="Theme" path="res://assets/Prototype2/hud/menu_shell_theme.tres" id="11_shell_theme"]
+[ext_resource type="AudioStream" path="res://assets/Prototype2/music/title-loop.wav" id="12_title_music"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("5_water")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_title_ink"]
+shader = ExtResource("4_ink")
+shader_parameter/deep_ink = Color(0.024, 0.13, 0.39, 1)
+shader_parameter/teal_ink = Color(0.06, 0.34, 0.79, 1)
+shader_parameter/light_ink = Color(0.28, 0.59, 0.98, 1)
+shader_parameter/felt_tip = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shark_body"]
+shader = ExtResource("7_shark_ink")
+shader_parameter/swim_motion_scale = 0.0
+shader_parameter/mouth_bounds = Vector4(-1, -1, -1, -1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_turtle_0"]
+atlas = ExtResource("8_turtle")
+region = Rect2(0, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_turtle_1"]
+atlas = ExtResource("8_turtle")
+region = Rect2(720, 0, 720, 540)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_turtle_swim"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_turtle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_turtle_1")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 2.5
+}]
+
+[node name="Start" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_start")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_title_music")
+volume_db = -13.0
+pitch_scale = 1.48
+autoplay = true
+
+[node name="Ocean" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_water")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_ocean")
+expand_mode = 1
+
+[node name="Sharks" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="BackShark" type="Sprite2D" parent="Sharks"]
+material = SubResource("ShaderMaterial_shark_body")
+modulate = Color(0.77, 0.94, 0.96, 0.72)
+position = Vector2(-108, -132)
+rotation = -0.17
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_shark")
+flip_h = true
+
+[node name="FrontShark" type="Sprite2D" parent="Sharks"]
+material = SubResource("ShaderMaterial_shark_body")
+position = Vector2(-128, 105)
+rotation = -0.10
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_shark")
+flip_h = true
+
+[node name="Turtle" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.823
+anchor_right = 0.823
+anchor_top = 0.54
+anchor_bottom = 0.54
+mouse_filter = 2
+
+[node name="Swim" type="AnimatedSprite2D" parent="Turtle"]
+rotation = -0.12
+scale = Vector2(0.70, 0.70)
+sprite_frames = SubResource("SpriteFrames_turtle_swim")
+animation = &"swim"
+autoplay = "swim"
+speed_scale = 0.62
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -365.0
+offset_top = -344.0
+offset_right = 365.0
+offset_bottom = 344.0
+mouse_filter = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Title" type="Label" parent="Content"]
+material = SubResource("ShaderMaterial_title_ink")
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 100
+text = "Shellvive"
+horizontal_alignment = 1
+
+[node name="Actions" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("11_shell_theme")
+theme_override_constants/separation = 5
+
+[node name="Play" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(344, 169)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+focus_neighbor_bottom = NodePath("../Tutorial")
+text = "Start"
+script = ExtResource("9_shell")
+
+[node name="Tutorial" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(344, 169)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../Play")
+focus_neighbor_bottom = NodePath("../Demo")
+theme_override_font_sizes/font_size = 39
+text = "Tutorial"
+script = ExtResource("9_shell")
+leaf_color = Color(0.20, 0.53, 0.35, 1)
+
+[node name="Demo" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(344, 169)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../Tutorial")
+theme_override_font_sizes/font_size = 39
+text = "Demo"
+script = ExtResource("9_shell")
+leaf_color = Color(0.15, 0.48, 0.37, 1)

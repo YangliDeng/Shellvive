@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Game.tscn" id="1_game"]
+[ext_resource type="Script" path="res://scripts/demo_run.gd" id="2_demo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_demo"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.025, 0.10, 0.18, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.39, 0.73, 0.76, 0.64)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Demo" instance=ExtResource("1_game")]
+script = ExtResource("2_demo")
+
+[node name="DemoHUD" type="CanvasLayer" parent="." index="9"]
+layer = 3
+
+[node name="Dock" type="CenterContainer" parent="DemoHUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -108.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Presenter" type="PanelContainer" parent="DemoHUD/Dock"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_demo")
+
+[node name="Content" type="VBoxContainer" parent="DemoHUD/Dock/Presenter"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Cue" type="Label" parent="DemoHUD/Dock/Presenter/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="Scenarios" type="HBoxContainer" parent="DemoHUD/Dock/Presenter/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Options" type="PanelContainer" parent="DemoHUD"]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 84.0
+offset_right = -16.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_demo")
+
+[node name="Content" type="VBoxContainer" parent="DemoHUD/Options"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="DemoHUD/Options/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Plastic" type="VBoxContainer" parent="DemoHUD/Options/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Cards" type="GridContainer" parent="DemoHUD/Options/Content"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2

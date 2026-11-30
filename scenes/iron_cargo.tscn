@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/iron_cargo.gd" id="1_cargo"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/cargo/red_container.png" id="2_art"]
+[ext_resource type="SpriteFrames" path="res://assets/Prototype2/cargo/falling_effect_frames.tres" id="3_falling"]
+[ext_resource type="SpriteFrames" path="res://assets/Prototype2/cargo/impact_effect_frames.tres" id="4_impact"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/seabed_shadow.tres" id="5_shadow"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/cargo/handdrawn_dust_sheet.png" id="6_dust"]
+[ext_resource type="Shader" path="res://scripts/box_art.gdshader" id="7_outline"]
+[ext_resource type="AudioStream" path="res://assets/Prototype2/cargo/cargo_fall.wav" id="8_fall_sound"]
+[ext_resource type="AudioStream" path="res://assets/Prototype2/cargo/cargo_impact.wav" id="9_impact_sound"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_falling"]
+resource_local_to_scene = true
+shader = ExtResource("7_outline")
+shader_parameter/body_mask = ExtResource("2_art")
+shader_parameter/stroke_color = Color(0.84, 0.08, 0.075, 0.98)
+shader_parameter/stroke_spacing_pixels = 18.0
+shader_parameter/stroke_length_pixels = 140.0
+shader_parameter/stroke_width_pixels = 5.5
+shader_parameter/stroke_direction = Vector2(1, 0)
+shader_parameter/side_stroke_direction = Vector2(1, 0)
+shader_parameter/outline_padding = 144.0
+shader_parameter/full_outline = true
+shader_parameter/anchored_warning = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dust_0"]
+atlas = ExtResource("6_dust")
+region = Rect2(142, 128, 256, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dust_1"]
+atlas = ExtResource("6_dust")
+region = Rect2(657, 126, 219, 259)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dust_2"]
+atlas = ExtResource("6_dust")
+region = Rect2(1145, 126, 270, 258)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dust_3"]
+atlas = ExtResource("6_dust")
+region = Rect2(163, 666, 219, 181)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dust_4"]
+atlas = ExtResource("6_dust")
+region = Rect2(615, 650, 307, 228)
+filter_clip = true
+
+[node name="IronCargo" type="Area2D"]
+z_index = -4
+collision_layer = 0
+collision_mask = 9
+monitoring = false
+monitorable = false
+script = ExtResource("1_cargo")
+fall_sound = ExtResource("8_fall_sound")
+impact_sound = ExtResource("9_impact_sound")
+
+[node name="CargoAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="GroundShadow" type="Sprite2D" parent="."]
+z_as_relative = false
+z_index = -1
+texture = ExtResource("5_shadow")
+modulate = Color(0.12, 0.08, 0.05, 0.95)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_falling")
+visible = false
+rotation = -1.5707964
+scale = Vector2(0.13333334, 0.13333334)
+texture = ExtResource("2_art")
+region_enabled = true
+region_rect = Rect2(180, 40, 900, 1200)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+rotation = -1.5707964
+polygon = PackedVector2Array(-58, -48, -7, -78, 59, 51, 8, 79)
+
+[node name="FallingEffect" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -115)
+rotation = 1.5707964
+scale = Vector2(0.23, 0.23)
+sprite_frames = ExtResource("3_falling")
+animation = &"falling"
+
+[node name="FallingEffectLeft" type="AnimatedSprite2D" parent="."]
+visible = false
+rotation = 1.5707964
+scale = Vector2(0.23, 0.23)
+sprite_frames = ExtResource("3_falling")
+animation = &"falling"
+
+[node name="FallingEffectRight" type="AnimatedSprite2D" parent="."]
+visible = false
+rotation = 1.5707964
+scale = Vector2(0.23, 0.23)
+sprite_frames = ExtResource("3_falling")
+animation = &"falling"
+
+[node name="ImpactEffect" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 4
+scale = Vector2(0.42, 0.42)
+sprite_frames = ExtResource("4_impact")
+animation = &"impact"
+
+[node name="SettlingDust" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Puff1" type="Sprite2D" parent="SettlingDust"]
+texture = SubResource("AtlasTexture_dust_0")
+
+[node name="Puff2" type="Sprite2D" parent="SettlingDust"]
+texture = SubResource("AtlasTexture_dust_1")
+
+[node name="Puff3" type="Sprite2D" parent="SettlingDust"]
+texture = SubResource("AtlasTexture_dust_2")
+
+[node name="Puff4" type="Sprite2D" parent="SettlingDust"]
+texture = SubResource("AtlasTexture_dust_3")
+
+[node name="Puff5" type="Sprite2D" parent="SettlingDust"]
+texture = SubResource("AtlasTexture_dust_4")

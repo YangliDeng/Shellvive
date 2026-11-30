@@ -3,17 +3,69 @@
 [ext_resource type="Script" uid="uid://bl2dxtcfr1ayh" path="res://scripts/game.gd" id="1_ibkli"]
 [ext_resource type="PackedScene" uid="uid://f8uxrueqr12y" path="res://scenes/turtle.tscn" id="2_qbsmt"]
 [ext_resource type="Script" uid="uid://driwlpp013hok" path="res://scripts/background.gd" id="3_78awf"]
-[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/ocean.png" id="4_s0nni"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/ocean_marker.png" id="4_s0nni"]
 [ext_resource type="Texture2D" path="res://assets/Prototype2/environment/seabed.png" id="5_seabed"]
-[ext_resource type="Texture2D" path="res://assets/Prototype2/environment/seabed_hard.png" id="6_hard"]
 [ext_resource type="Shader" path="res://scripts/seabed_edge.gdshader" id="7_edge"]
+[ext_resource type="PackedScene" path="res://scenes/run_status.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/run_results.tscn" id="9_run_results"]
+[ext_resource type="Shader" path="res://scripts/plastic_vision.gdshader" id="11_bag_vision"]
+[ext_resource type="PackedScene" path="res://scenes/run_tutorial.tscn" id="12_tutorial"]
+[ext_resource type="Texture2D" path="res://assets/Prototype2/plastic/bag_vision_piece.svg" id="13_bag_piece"]
+[ext_resource type="Script" path="res://scripts/run_music.gd" id="14_run_music"]
+[ext_resource type="Shader" path="res://scripts/tailwind_lines.gdshader" id="15_tailwind"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="16_pause"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bag_vision"]
+resource_local_to_scene = true
+shader = ExtResource("11_bag_vision")
+shader_parameter/plastic_piece = ExtResource("13_bag_piece")
+
+[sub_resource type="Shader" id="Shader_ocean_light"]
+code = "shader_type canvas_item;
+
+uniform float lighten : hint_range(0.0, 0.5) = 0.22;
+
+void fragment() {
+	COLOR.rgb = mix(COLOR.rgb, vec3(0.58, 0.82, 0.99), lighten);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ocean_light"]
+shader = SubResource("Shader_ocean_light")
+
+[sub_resource type="Curve" id="Curve_seabed_profile"]
+bake_resolution = 256
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.14, 0.35), 0.0, 0.0, 0, 0, Vector2(0.3, 0.68), 0.0, 0.0, 0, 0, Vector2(0.49, 0.27), 0.0, 0.0, 0, 0, Vector2(0.65, 0.54), 0.0, 0.0, 0, 0, Vector2(0.79, 0.43), 0.0, 0.0, 0, 0, Vector2(0.9, 0.71), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 8
+
+[sub_resource type="CurveTexture" id="CurveTexture_seabed_profile"]
+width = 256
+curve = SubResource("Curve_seabed_profile")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_seabed"]
 shader = ExtResource("7_edge")
 shader_parameter/sand_texture = ExtResource("5_seabed")
+shader_parameter/surface_profile = SubResource("CurveTexture_seabed_profile")
+shader_parameter/surface_relief = 140.0
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_cues"]
+polyphony = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tailwind"]
+resource_local_to_scene = true
+shader = ExtResource("15_tailwind")
 
 [node name="Game" type="Node2D" unique_id=1598362813]
 script = ExtResource("1_ibkli")
+
+[node name="RunMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+volume_db = -11.0
+script = ExtResource("14_run_music")
+
+[node name="GameCues" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = SubResource("AudioStreamPolyphonic_cues")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1550709125]
 wait_time = 1.5
@@ -21,55 +73,48 @@ autostart = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=227131224]
 
-[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1222311167]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 125.0
-offset_bottom = 59.0
-theme_override_font_sizes/font_size = 28
-text = "Score: 0"
+[node name="TailwindLines" type="ColorRect" parent="HUD"]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_tailwind")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="SurvivalBar" type="ProgressBar" parent="HUD" unique_id=1597460228]
-offset_left = 20.0
-offset_top = 65.0
-offset_right = 280.0
-offset_bottom = 92.0
+[node name="BagVision" type="ColorRect" parent="HUD"]
+visible = false
+material = SubResource("ShaderMaterial_bag_vision")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="GameOverPanel" type="Panel" parent="HUD" unique_id=1552376006]
-offset_left = 440.0
-offset_top = 240.0
-offset_right = 840.0
-offset_bottom = 480.0
+[node name="RunStatus" parent="HUD" instance=ExtResource("8_hud")]
 
-[node name="ResultLabel" type="Label" parent="HUD/GameOverPanel" unique_id=376954893]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 380.0
-offset_bottom = 140.0
-text = "Game Over"
+[node name="RunTutorial" parent="HUD" instance=ExtResource("12_tutorial")]
 
-[node name="RestartButton" type="Button" parent="HUD/GameOverPanel" unique_id=20523657]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 165.0
-offset_right = 190.0
-offset_bottom = 215.0
-text = "Restart"
+[node name="GameOverPanel" parent="HUD" instance=ExtResource("9_run_results")]
 
-[node name="QuitButton" type="Button" parent="HUD/GameOverPanel" unique_id=1512815867]
-layout_mode = 0
-offset_left = 210.0
-offset_top = 165.0
-offset_right = 370.0
-offset_bottom = 215.0
-text = "Quit"
-
-[node name="LevelLabel" type="Label" parent="HUD" unique_id=709775016]
-offset_left = 20.0
+[node name="NetEscapePrompt" type="Label" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
 offset_top = 100.0
-offset_right = 60.0
-offset_bottom = 123.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SpawnSharkButton" type="Button" parent="HUD"]
 anchor_left = 1.0
@@ -85,11 +130,27 @@ grow_vertical = 0
 focus_mode = 0
 text = "Spawn Shark (Test)"
 
+[node name="SpawnCargoButton" type="Button" parent="HUD"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -116.0
+offset_right = -20.0
+offset_bottom = -72.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "Spawn Cargo (Test)"
+
 [node name="Background" type="Node2D" parent="." unique_id=145110010]
 z_index = -10
 script = ExtResource("3_78awf")
+mirror_ocean_tiles = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=918363128]
+material = SubResource("ShaderMaterial_ocean_light")
 texture = ExtResource("4_s0nni")
 centered = false
 
@@ -101,10 +162,11 @@ texture = ExtResource("5_seabed")
 centered = false
 
 [node name="HardSeabed" type="Sprite2D" parent="Background"]
+modulate = Color(0.84, 0.87, 0.90, 1)
 z_index = -2
 z_as_relative = false
 material = SubResource("ShaderMaterial_seabed")
-texture = ExtResource("6_hard")
+texture = ExtResource("5_seabed")
 centered = false
 
 [node name="Turtle" parent="." unique_id=441485660 instance=ExtResource("2_qbsmt")]
@@ -113,3 +175,10 @@ position = Vector2(250, 360)
 [node name="PlasticTimer" type="Timer" parent="." unique_id=934757605]
 wait_time = 2.0
 autostart = true
+
+[node name="NetStaging" type="Node2D" parent="."]
+
+[node name="PauseUI" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="PauseMenu" parent="PauseUI" instance=ExtResource("16_pause")]

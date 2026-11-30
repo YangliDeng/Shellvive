@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/marker_lettering.gdshader" id="1_ink"]
+
+[resource]
+shader = ExtResource("1_ink")
+shader_parameter/deep_ink = Color(0.16, 0.36, 0.55, 1)
+shader_parameter/teal_ink = Color(0.29, 0.69, 0.65, 1)
+shader_parameter/light_ink = Color(0.69, 0.91, 0.82, 1)
